@@ -16,7 +16,7 @@ A production-structured, asynchronous REST API built with **FastAPI**, **Postgre
 
 ## Project Structure
 
-
+```text
 notes_api/
 ├── alembic/                 # Database migration scripts
 ├── app/
@@ -53,7 +53,7 @@ notes_api/
 └── requirements.txt
 
 
-
+```
 ## Key Features
 
 • User Authentication: Secure user registration and login using Argon2 password hashing and signed JWT Bearer tokens.
