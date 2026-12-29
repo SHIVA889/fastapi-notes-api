@@ -16,7 +16,7 @@ A production-structured, asynchronous REST API built with **FastAPI**, **Postgre
 
 ## Project Structure
 
-```text
+
 notes_api/
 ├── alembic/                 # Database migration scripts
 ├── app/
@@ -54,7 +54,7 @@ notes_api/
 
 
 
-Key Features
+## Key Features
 
 • User Authentication: Secure user registration and login using Argon2 password hashing and signed JWT Bearer tokens.
 • Strict Ownership Isolation: Every note is linked to its creator via a UUID foreign key (user_id); users can only read, update, or delete their own notes.
@@ -140,4 +140,5 @@ PATCH
 	/notes/{note_id}	Partially update an existing note	Yes
 DELETE
 	/notes/{note_id}	Delete a note by UUID
+
 
