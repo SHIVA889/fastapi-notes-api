@@ -54,6 +54,8 @@ notes_api/
 
 
 ```
+
+```text
 ## Key Features
 
 • User Authentication: Secure user registration and login using Argon2 password hashing and signed JWT Bearer tokens.
@@ -142,3 +144,4 @@ DELETE
 	/notes/{note_id}	Delete a note by UUID
 
 
+```
