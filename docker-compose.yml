@@ -1,0 +1,43 @@
+services:
+
+  # Service 1: postgreSQL Database
+  db:
+    image: postgres:16
+    container_name: notes_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: shiva99
+      POSTGRES_DB: notes_db
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d task_api"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Service 2: fastapi backend
+  api:
+    build: .
+    container_name: notes_fastapi
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+volumes:
+  postgres_data:
