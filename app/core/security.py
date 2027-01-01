@@ -33,3 +33,4 @@ def create_access_token(user_id:str)->str:
         settings.secret_key,
         algorithm=settings.algorithm,
     )
+

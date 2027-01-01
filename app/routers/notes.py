@@ -8,14 +8,19 @@ from typing import Annotated
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.deps import get_current_user
 from app.models.user import User
+from redis.asyncio import Redis
+
+from app.api.deps import get_redis
+
 
 router = APIRouter(prefix ="/note",tags=["Note Management"])
 
-
-# In asy router we we need to get service 
-def get_note_service(db:Annotated[AsyncSession, Depends(get_db)])->NoteService:
+# In any  router we we need to get service 
+def get_note_service(db:Annotated[AsyncSession, Depends(get_db)],
+                    redis:Annotated[Redis, Depends(get_redis)]                
+    )->NoteService:
     repo = NotesRepository(db)
-    return NoteService(repo)
+    return NoteService(repository=repo, redis=redis)
 
 # Annotated[actual_type, Depends(extra_metadata)
 ServiceDep = Annotated[NoteService, Depends(get_note_service)]

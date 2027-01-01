@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     database_host: str = "localhost"
     database_port: int = 5433
     database_name: str = "notes_db"
+    redis_url:str="redis://localhost:6380/0"
 
     # JWT Auth
     secret_key: str

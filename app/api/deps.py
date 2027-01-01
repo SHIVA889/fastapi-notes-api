@@ -8,6 +8,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.session import get_db
 from app.core.config import get_settings
 from app.models.user import User
+from fastapi import Request
+from redis.asyncio import Redis
+
 
 settings = get_settings()
 
@@ -17,11 +20,15 @@ oauth_scheme= OAuth2PasswordBearer(
 )
 
 
+async def get_redis(request:Request)->Redis:
+    return request.app.state.redis
+
+
 async def get_current_user(token:str=Depends(oauth_scheme), db:AsyncSession = Depends(get_db))->User:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Invalid authentication credentials ",
-        headers={"WWW-Authenticate":"Bearer"}
+        headers={"WWW-":"Bearer Authenticate"}
     )
 
     # used secret key to verify the token wasn't forged and has'nt expired

@@ -17,3 +17,4 @@ pytest
 pytest-asyncio
 httpx
 
+redis>=5.0
