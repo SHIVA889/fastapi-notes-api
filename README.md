@@ -27,7 +27,8 @@ notes_api/
 │   │   └── security.py      # Password hashing & JWT token utilities
 │   ├── db/
 │   │   ├── base.py          # SQLAlchemy DeclarativeBase
-│   │   └── session.py       # Async engine & session generator
+│   │   |── session.py        # Async engine & session generator
+|   |   |--- redis.py         # redis  
 │   ├── models/
 │   │   ├── note.py          # Note SQLAlchemy model
 │   │   └── user.py          # User SQLAlchemy model
